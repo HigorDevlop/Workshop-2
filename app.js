@@ -1,5 +1,6 @@
 const VALOR_BASE = 100.0;
 const DESCONTO_ESTUDANTE = 0.20;
+const IDADE_MINIMA = 16;
 
 const form = document.getElementById("inscricao-form");
 const nomeInput = document.getElementById("nome");
@@ -50,6 +51,12 @@ form.addEventListener("submit", (event) => {
 
   if (!nome) {
     mensagemEl.textContent = "Informe o nome do participante.";
+    mensagemEl.className = "mensagem erro";
+    return;
+  }
+
+  if (!Number.isFinite(idade) || idade < IDADE_MINIMA) {
+    mensagemEl.textContent = `Inscrição não permitida: idade mínima de ${IDADE_MINIMA} anos.`;
     mensagemEl.className = "mensagem erro";
     return;
   }
