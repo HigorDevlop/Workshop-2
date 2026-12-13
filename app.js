@@ -39,7 +39,8 @@ function atualizarInterface() {
     listaInscritosEl.appendChild(li);
   });
 
-
+  const totalArrecadado = inscritos.reduce((soma, item) => soma + item.valor, 0);
+  totalArrecadadoEl.textContent = formatarMoeda(totalArrecadado);
 }
 
 form.addEventListener("submit", (event) => {
